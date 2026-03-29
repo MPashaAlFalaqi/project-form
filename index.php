@@ -8,6 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         htmlspecialchars($_POST['firstname']),
         htmlspecialchars($_POST['lastname']),
         htmlspecialchars($_POST['phone']),
+        htmlspecialchars($_POST['email']),
         htmlspecialchars($_POST['address'])
     );
 }
@@ -30,9 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
 <form method="POST">
-    <input type="text"     name="firstname" placeholder="Firstname"    value="<?= $person?->firstname ?? '' ?>">
-    <input type="text"     name="lastname"  placeholder="Lastname"     value="<?= $person?->lastname  ?? '' ?>">
-    <input type="text"     name="phone"     placeholder="Phone Number" value="<?= $person?->phone     ?? '' ?>">
+    <input type="text" name="firstname" placeholder="Firstname" value="<?= $person?->firstname ?? '' ?>">
+    <input type="text" name="lastname"  placeholder="Lastname" value="<?= $person?->lastname ?? '' ?>">
+    <input type="text" name="phone" placeholder="Phone Number" value="<?= $person?->phone ?? '' ?>">
+
+    <input type="email" name="email" placeholder="Email">
     <textarea name="address" placeholder="Address" rows="4"><?= $person?->address ?? '' ?></textarea>
     <button type="submit">Submit</button>
 </form>
@@ -41,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="result">
     <p>Hi, my name is <?= $person->getFullName() ?></p>
     <p>Phone Number : <?= $person->phone ?></p>
+    <p>Email : <?= $person->email ?></p>
     <p>Address : <?= $person->address ?></p>
     <a href="index.php">Reset</a>
 </div>
